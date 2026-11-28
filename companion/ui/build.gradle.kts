@@ -208,3 +208,11 @@ dependencies {
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
 }
+
+// JVM unit tests must not load the Android Conscrypt AAR: its JNI library targets Android ABIs.
+// Robolectric already provides conscrypt-openjdk-uber with host-native libraries.
+configurations.configureEach {
+    if (name.endsWith("UnitTestRuntimeClasspath")) {
+        exclude(group = "org.conscrypt", module = "conscrypt-android")
+    }
+}
